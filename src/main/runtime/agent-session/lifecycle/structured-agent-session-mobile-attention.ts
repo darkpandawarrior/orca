@@ -21,6 +21,7 @@ import type {
   NotificationSettings
 } from '../../../../shared/notifications/notification-settings-types'
 import { getRepoIdFromWorktreeId } from '../../../../shared/worktree/id'
+import { MOBILE_PUSH_PROMPT_CATEGORY_ID } from '../../../../shared/notifications/mobile-push-contract'
 import { isNotificationSourceEnabled } from '../../../../shared/notifications/notification-source-gate'
 import {
   folderWorkspaceKey,
@@ -217,6 +218,13 @@ export function createStructuredAttentionMobileDelivery(
         title,
         body,
         ...tapDestination(groupRoom, scope, paneKey),
+        ...(edge.type === 'prompt'
+          ? {
+              categoryId: MOBILE_PUSH_PROMPT_CATEGORY_ID,
+              promptId: edge.prompt.promptId,
+              sessionId
+            }
+          : {}),
         notificationId: attentionKey,
         attentionKey,
         ...(structuredAttentionOrigin(edge)
